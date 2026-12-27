@@ -11,6 +11,11 @@ inputs:
     required: false
     default: "13"
 
+  clang-apt:
+    description: Should this action add LLVM apt source ("true" or "false")
+    required: false
+    default: "true"
+
   clang-version:
     description: Version of Clang to install/use
     required: false
@@ -66,15 +71,24 @@ runs:
         sudo update-alternatives --set c++ "/usr/bin/g++-${GCC_VERSION}"
         sudo update-alternatives --set cc "/usr/bin/gcc-${GCC_VERSION}"
 
-    - name: Install Clang
-      if: ${{ inputs.compiler == 'clang' }}
+    - name: Add Clang APT
+      if: ${{ inputs.compiler == 'clang' && inputs.clang-apt == 'true' }}
       shell: bash
       env:
         CLANG_VERSION: ${{ inputs.clang-version }}
       run: |
         wget -q -O "${RUNNER_TEMP}/llvm.sh" https://apt.llvm.org/llvm.sh
         chmod +x "${RUNNER_TEMP}/llvm.sh"
-        sudo "${RUNNER_TEMP}/llvm.sh" "${CLANG_VERSION}" all
+        sudo "${RUNNER_TEMP}/llvm.sh" "${CLANG_VERSION}"
+
+    - name: Install Clang
+      if: ${{ inputs.compiler == 'clang' }}
+      shell: bash
+      env:
+        CLANG_VERSION: ${{ inputs.clang-version }}
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y "clang-${CLANG_VERSION}"
 
         sudo update-alternatives --install /usr/bin/clang++ clang++ "/usr/bin/clang++-${CLANG_VERSION}" "${CLANG_VERSION}0"
         sudo update-alternatives --install /usr/bin/clang clang "/usr/bin/clang-${CLANG_VERSION}" "${CLANG_VERSION}0"
