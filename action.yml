@@ -88,8 +88,16 @@ runs:
         CLANG_VERSION: ${{ inputs.clang-version }}
       run: |
         sudo apt-get update
-        # clang-tools has clang-scan-deps, needed by CMake to build C++ modules
-        sudo apt-get install -y "clang-${CLANG_VERSION}" "clang-tools-${CLANG_VERSION}"
+
+        # - clang-tools has clang-scan-deps, needed by CMake to build C++ modules
+        # - llvm has llvm-symbolizer, llvm-cov and llvm-profdata
+        packages=("clang-${CLANG_VERSION}" "clang-tools-${CLANG_VERSION}" "llvm-${CLANG_VERSION}")
+        # Sanitizer runtimes; older versions have them in a dependency of clang
+        if apt-cache show "libclang-rt-${CLANG_VERSION}-dev" >/dev/null 2>&1; then
+          packages+=("libclang-rt-${CLANG_VERSION}-dev")
+        fi
+        # The recommended llvm-dev is large and not needed to compile with Clang
+        sudo apt-get install -y --no-install-recommends "${packages[@]}"
 
         sudo update-alternatives --install /usr/bin/clang++ clang++ "/usr/bin/clang++-${CLANG_VERSION}" "${CLANG_VERSION}0"
         sudo update-alternatives --install /usr/bin/clang clang "/usr/bin/clang-${CLANG_VERSION}" "${CLANG_VERSION}0"
