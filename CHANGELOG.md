@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.1](https://github.com/proj-flow-actions/setup-ubuntu/compare/v1.2.0...v1.2.1) (2027-01-02)
+
+
+### Bug Fixes
+
+* install Clang without the LLVM development files ([10e6791](https://github.com/proj-flow-actions/setup-ubuntu/commit/10e6791bcba74d2712db407c377ad6c12524ceef))
+
 ## [1.2.0](https://github.com/proj-flow-actions/setup-ubuntu/compare/v1.1.0...v1.2.0) (2027-01-02)
 
 
