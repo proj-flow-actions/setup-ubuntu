@@ -88,7 +88,8 @@ runs:
         CLANG_VERSION: ${{ inputs.clang-version }}
       run: |
         sudo apt-get update
-        sudo apt-get install -y "clang-${CLANG_VERSION}"
+        # clang-tools has clang-scan-deps, needed by CMake to build C++ modules
+        sudo apt-get install -y "clang-${CLANG_VERSION}" "clang-tools-${CLANG_VERSION}"
 
         sudo update-alternatives --install /usr/bin/clang++ clang++ "/usr/bin/clang++-${CLANG_VERSION}" "${CLANG_VERSION}0"
         sudo update-alternatives --install /usr/bin/clang clang "/usr/bin/clang-${CLANG_VERSION}" "${CLANG_VERSION}0"
