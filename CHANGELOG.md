@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/proj-flow-actions/setup-ubuntu/compare/v1.1.0...v1.2.0) (2027-01-02)
+
+
+### Features
+
+* install the C++ module scanner for Clang ([4d349bb](https://github.com/proj-flow-actions/setup-ubuntu/commit/4d349bb6275cc25666739f8c3d43489bb5b8b09f))
+
 ## [1.1.0](https://github.com/proj-flow-actions/setup-ubuntu/compare/v1.0.1...v1.1.0) (2026-12-27)
 
 
